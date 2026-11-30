@@ -1,0 +1,46 @@
+# Linux user configuration
+.bashrc
+.bash_history
+.gitconfig
+
+# Cache directories
+.cache/
+.cache/**
+.dbclient/
+.dbclient/**
+
+# VS Code and code-server
+.config/
+.local/
+.vscode/
+
+# AI tools and editor configuration
+.claude/
+.voc/
+
+# SSH credentials
+.ssh/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+
