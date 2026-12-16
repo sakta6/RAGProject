@@ -1,0 +1,1 @@
+"""The capstone's batch pipeline: typed models, settings, JSON logs, async calls, a SQLite store."""

@@ -29,3 +29,4 @@ def call(question: str, system: str = SYSTEM_PROMPT, temperature: float = 0.0):
 def ask(question: str, system: str = SYSTEM_PROMPT, temperature: float = 0.0) -> str:
     """Send one question to the model. Returns the answer text."""
     return call(question, system, temperature).choices[0].message.content
+
