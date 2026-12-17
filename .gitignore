@@ -43,4 +43,6 @@ temp/
 .DS_Store
 Thumbs.db
 
-
+# The pipeline's output: generated, not source
+data/*.db
+logs/
