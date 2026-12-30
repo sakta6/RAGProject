@@ -51,7 +51,7 @@ async def ask_llm(q: Question) -> Answer:
     log.info(f"asked: {q.text[:40]} ({ans.latency_s:.2f}s, ${ans.cost_usd:.6f})")
     return ans
 
-    async def ask_llm_with_retry(q: Question, tries: int | None = None) -> Answer:
+async def ask_llm_with_retry(q: Question, tries: int | None = None) -> Answer:
     """Up to `tries` attempts (default: the settings' max_tries), waiting 1 s, then 2 s, ... between them.
     Only RETRYABLE errors are retried; every error is logged and re-raised, so a failure is never silent.
     The answer's latency_s is what the user waited: every attempt and every pause."""

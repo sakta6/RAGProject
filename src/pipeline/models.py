@@ -22,4 +22,3 @@ class RunSummary(BaseModel):
     cost_per_query: float = Field(ge=0.0)   # KPI: mean cost of the answered questions
     latency_p50_s: float = Field(ge=0.0)    # KPI: median seconds per answer
     latency_p95_s: float = Field(ge=0.0)    # KPI: the time 95% of answers beat
-
