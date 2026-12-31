@@ -13,6 +13,12 @@ Hit with curl:
          -d '{"question": "What is RAG?"}'
 """
 
+"""Hit with curl:
+    curl -X POST http://localhost:8000/ask \
+         -H "Content-Type: application/json" \
+         -d '{"question": "What is RAG?"}'
+"""
+
 import asyncio
 import logging
 
@@ -76,7 +82,7 @@ async def redoc_html():
 @app.post("/ask_batched", response_model=Answer)
 async def ask_batched(q: Question) -> Answer:
     """Non-streaming. Returns the full Answer in a single JSON body."""
-    log.info("ask_batched  question=%r", q.question[:80])
+    #log.info("ask_batched  question=%r", q.question[:80])
     pipeline_q = _PipelineQuestion(text=q.question)
     pipeline_ans = await _pipeline_ask_llm(pipeline_q)
     return Answer(
@@ -114,7 +120,7 @@ async def stream_answer(question_text: str):
 @app.post("/ask")
 async def ask(q: Question):
     """Streaming /ask — the contracted endpoint."""
-    log.info("ask  question=%r", q.question[:80])
+    #log.info("ask  question=%r", q.question[:80])
     return StreamingResponse(
         stream_answer(q.question),
         media_type="text/plain",
