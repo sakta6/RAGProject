@@ -31,6 +31,11 @@ from pydantic import BaseModel
 from src.pipeline.pipeline import ask_llm as _pipeline_ask_llm
 from src.pipeline.pipeline import Question as _PipelineQuestion
 
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)s  %(message)s")
+log = logging.getLogger(__name__)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Public W3 API models — locked in ADR 0002
 # These are intentionally separate from the W2 internal models (which use
@@ -82,7 +87,7 @@ async def redoc_html():
 @app.post("/ask_batched", response_model=Answer)
 async def ask_batched(q: Question) -> Answer:
     """Non-streaming. Returns the full Answer in a single JSON body."""
-    #log.info("ask_batched  question=%r", q.question[:80])
+    log.info("ask_batched  question=%r", q.question[:80])
     pipeline_q = _PipelineQuestion(text=q.question)
     pipeline_ans = await _pipeline_ask_llm(pipeline_q)
     return Answer(
@@ -120,7 +125,7 @@ async def stream_answer(question_text: str):
 @app.post("/ask")
 async def ask(q: Question):
     """Streaming /ask — the contracted endpoint."""
-    #log.info("ask  question=%r", q.question[:80])
+    log.info("ask  question=%r", q.question[:80])
     return StreamingResponse(
         stream_answer(q.question),
         media_type="text/plain",
